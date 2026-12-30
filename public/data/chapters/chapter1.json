@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "id": "house_nameplate",
+      "category": "evidence",
+      "name": "item.house_nameplate.name",
+      "description": "item.house_nameplate.desc"
+    },
+    {
+      "id": "shop_photo",
+      "category": "evidence",
+      "name": "item.shop_photo.name",
+      "description": "item.shop_photo.desc"
+    },
+    {
+      "id": "calendar_note",
+      "category": "document",
+      "name": "item.calendar_note.name",
+      "description": "item.calendar_note.desc"
+    },
+    {
+      "id": "death_register",
+      "category": "evidence",
+      "name": "item.death_register.name",
+      "description": "item.death_register.desc"
+    },
+    {
+      "id": "ren_grave",
+      "category": "evidence",
+      "name": "item.ren_grave.name",
+      "description": "item.ren_grave.desc"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "town_forgot",
+      "statement": "hypothesis.town_forgot.statement",
+      "availableWhen": {
+        "flag": "ch1.neighbor_talked"
+      },
+      "supporting": [
+        "house_nameplate",
+        "shop_photo",
+        "family_photo"
+      ],
+      "feedback": {
+        "plausible": "hypothesis.town_forgot.plausible"
+      }
+    },
+    {
+      "id": "ren_died",
+      "statement": "hypothesis.ren_died.statement",
+      "availableWhen": {
+        "hasItem": "death_register"
+      },
+      "supporting": [
+        "death_register",
+        "ren_grave"
+      ],
+      "contradicting": [
+        "shop_photo"
+      ],
+      "feedback": {
+        "supported": "hypothesis.ren_died.supported",
+        "plausible": "hypothesis.ren_died.plausible",
+        "contradicted": "hypothesis.ren_died.contradicted"
+      }
+    },
+    {
+      "id": "register_forged",
+      "statement": "hypothesis.register_forged.statement",
+      "availableWhen": {
+        "hasItem": "death_register"
+      },
+      "supporting": [
+        "death_register",
+        "letter_yui"
+      ],
+      "feedback": {
+        "supported": "hypothesis.register_forged.supported",
+        "plausible": "hypothesis.register_forged.plausible"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "ch1_title",
+      "kind": "title",
+      "heading": "card.ch1.heading",
+      "title": "card.ch1.title",
+      "subtitle": "card.ch1.subtitle"
+    },
+    {
+      "id": "ch1_end",
+      "kind": "ending",
+      "heading": "card.ch1.heading",
+      "title": "card.ch1.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch1_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch2_title"
+        }
+      ]
+    }
+  ]
+}

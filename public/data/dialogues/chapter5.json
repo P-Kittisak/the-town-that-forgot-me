@@ -1,0 +1,304 @@
+{
+  "conversations": {
+    "ch5_school_gate": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "school_video"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "flag": "chapter5.started"
+          },
+          "node": "enter1"
+        },
+        {
+          "node": "early"
+        }
+      ],
+      "nodes": {
+        "early": {
+          "speaker": null,
+          "text": "dialogue.ch5.school_gate.early"
+        },
+        "enter1": {
+          "speaker": null,
+          "text": "dialogue.ch5.school_gate.enter1",
+          "next": "enter2"
+        },
+        "enter2": {
+          "speaker": null,
+          "text": "dialogue.ch5.school_gate.enter2",
+          "afterEffects": [
+            {
+              "enterMemory": "memory_school"
+            }
+          ]
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.ch5.school_gate.after"
+        }
+      }
+    },
+    "ch5_blackboard": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "blackboard_note"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch5.blackboard.n1",
+          "effects": [
+            {
+              "giveItem": "blackboard_note"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch5.blackboard.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch5.blackboard.again"
+        }
+      }
+    },
+    "ch5_register": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "school_register"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch5.register.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch5.register.n2",
+          "effects": [
+            {
+              "giveItem": "school_register"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch5.register.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch5.register.again"
+        }
+      }
+    },
+    "ch5_desk17": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch5.desk17.n1"
+        }
+      }
+    },
+    "ch5_desk16": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "secret_tally"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch5.desk16.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch5.desk16.n2",
+          "effects": [
+            {
+              "giveItem": "secret_tally"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch5.desk16.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch5.desk16.again"
+        }
+      }
+    },
+    "ch5_hina_student": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch5.talked_hina"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.hina_child",
+          "text": "dialogue.ch5.hina_student.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch5.hina_student.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.hina_child",
+          "text": "dialogue.ch5.hina_student.n3",
+          "effects": [
+            {
+              "setFlag": "ch5.talked_hina"
+            },
+            {
+              "addFlag": "memoryIntegrity"
+            }
+          ]
+        },
+        "again": {
+          "speaker": "character.hina_child",
+          "text": "dialogue.ch5.hina_student.again"
+        }
+      }
+    },
+    "ch5_cabinet": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "school_cabinet"
+          },
+          "node": "after"
+        },
+        {
+          "node": "locked"
+        }
+      ],
+      "nodes": {
+        "locked": {
+          "speaker": null,
+          "text": "dialogue.ch5.cabinet.locked",
+          "effects": [
+            {
+              "openPuzzle": "school_cabinet"
+            }
+          ]
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.ch5.cabinet.after"
+        }
+      }
+    },
+    "ch5_video": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch5.video.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch5.video.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch5.video.n3",
+          "effects": [
+            {
+              "giveItem": "school_video"
+            },
+            {
+              "giveItem": "mem_classroom"
+            },
+            {
+              "addFlag": "truthLevel"
+            }
+          ],
+          "choices": [
+            {
+              "text": "dialogue.ch5.video.n3.warm",
+              "next": "e1",
+              "effects": [
+                {
+                  "addFlag": "yuiTrust"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch5.video.n3.cold",
+              "next": "e1"
+            }
+          ]
+        },
+        "e1": {
+          "speaker": null,
+          "text": "dialogue.ch5.video.e1",
+          "afterEffects": [
+            {
+              "setFlag": "chapter6.started"
+            },
+            {
+              "startQuest": "ch6_other"
+            },
+            {
+              "leaveMemory": true,
+              "to": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            },
+            {
+              "showCard": "ch5_end"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

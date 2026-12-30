@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "id": "torii_names",
+      "category": "evidence",
+      "name": "item.torii_names.name",
+      "description": "item.torii_names.desc"
+    },
+    {
+      "id": "shrine_log",
+      "category": "evidence",
+      "name": "item.shrine_log.name",
+      "description": "item.shrine_log.desc"
+    },
+    {
+      "id": "secret_ema",
+      "category": "evidence",
+      "name": "item.secret_ema.name",
+      "description": "item.secret_ema.desc"
+    }
+  ],
+  "hypotheses": [],
+  "cards": [
+    {
+      "id": "ch3_title",
+      "kind": "title",
+      "heading": "card.ch3.heading",
+      "title": "card.ch3.title",
+      "subtitle": "card.ch3.subtitle"
+    },
+    {
+      "id": "ch3_end",
+      "kind": "ending",
+      "heading": "card.ch3.heading",
+      "title": "card.ch3.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch3_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch4_title"
+        }
+      ]
+    }
+  ],
+  "memories": []
+}

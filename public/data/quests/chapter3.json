@@ -1,0 +1,63 @@
+{
+  "quests": [
+    {
+      "id": "ch3_shrine",
+      "title": "quest.ch3_shrine.title",
+      "description": "quest.ch3_shrine.desc",
+      "objectives": [
+        {
+          "id": "go_shrine",
+          "text": "quest.ch3_shrine.go_shrine",
+          "completeWhen": {
+            "flag": "visited.old_shrine"
+          }
+        },
+        {
+          "id": "meet_hina",
+          "text": "quest.ch3_shrine.meet_hina",
+          "visibleWhen": {
+            "flag": "visited.old_shrine"
+          },
+          "completeWhen": {
+            "flag": "ch3.met_hina"
+          }
+        },
+        {
+          "id": "read_torii",
+          "text": "quest.ch3_shrine.read_torii",
+          "visibleWhen": {
+            "flag": "ch3.met_hina"
+          },
+          "completeWhen": {
+            "hasItem": "torii_names"
+          }
+        },
+        {
+          "id": "open_box",
+          "text": "quest.ch3_shrine.open_box",
+          "visibleWhen": {
+            "hasItem": "torii_names"
+          },
+          "completeWhen": {
+            "puzzleSolved": "shrine_plaques"
+          }
+        },
+        {
+          "id": "confront",
+          "text": "quest.ch3_shrine.confront",
+          "visibleWhen": {
+            "puzzleSolved": "shrine_plaques"
+          },
+          "completeWhen": {
+            "flag": "ch3.name_slip"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter3.completed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "puzzles": [
+    {
+      "id": "house_drawer",
+      "type": "code",
+      "title": "puzzle.house_drawer.title",
+      "instructions": "puzzle.house_drawer.instructions",
+      "clues": [
+        "family_photo",
+        "table_note",
+        "shoes_note"
+      ],
+      "length": 3,
+      "solution": "345",
+      "failText": "puzzle.house_drawer.fail",
+      "onSolve": [
+        {
+          "startDialogue": "ch2_drawer_opened"
+        }
+      ]
+    }
+  ]
+}

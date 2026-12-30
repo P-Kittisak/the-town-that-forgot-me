@@ -1,0 +1,673 @@
+{
+  "conversations": {
+    "ch1_shop_window": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "shop_photo"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.shop_window.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.shop_window.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": null,
+          "text": "dialogue.ch1.shop_window.n3",
+          "next": "n4",
+          "effects": [
+            {
+              "giveItem": "shop_photo"
+            }
+          ]
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.shop_window.n4"
+        },
+        "again": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.shop_window.again"
+        }
+      }
+    },
+    "ch1_studio_door": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.studio_door.n1"
+        }
+      }
+    },
+    "ch1_closed_shop": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.closed_shop.n1"
+        }
+      }
+    },
+    "ch1_vending": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.vending.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.vending.n2"
+        }
+      }
+    },
+    "ch1_shopkeeper": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch1.shopkeeper_asked"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "hasItem": "shop_photo"
+          },
+          "node": "photo1"
+        },
+        {
+          "node": "hello1"
+        }
+      ],
+      "nodes": {
+        "hello1": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.hello1",
+          "next": "hello2"
+        },
+        "hello2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.shopkeeper.hello2",
+          "next": "hello3"
+        },
+        "hello3": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.hello3"
+        },
+        "photo1": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.shopkeeper.photo1",
+          "next": "photo2"
+        },
+        "photo2": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.photo2",
+          "next": "photo3"
+        },
+        "photo3": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.photo3",
+          "next": "photo4"
+        },
+        "photo4": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.photo4",
+          "effects": [
+            {
+              "setFlag": "ch1.shopkeeper_asked"
+            }
+          ]
+        },
+        "after": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch1.shopkeeper.after"
+        }
+      }
+    },
+    "ch1_kuroda": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "temple_register"
+          },
+          "node": "late1"
+        },
+        {
+          "if": {
+            "flag": "ch1.met_kuroda"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.kuroda.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.kuroda.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.n4",
+          "next": "n5",
+          "effects": [
+            {
+              "setFlag": "ch1.met_kuroda"
+            }
+          ]
+        },
+        "n5": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.n5",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.n6"
+        },
+        "again": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.again"
+        },
+        "late1": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.late1",
+          "next": "late2"
+        },
+        "late2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.kuroda.late2",
+          "next": "late3"
+        },
+        "late3": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch1.kuroda.late3"
+        }
+      }
+    },
+    "ch1_house_door": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "house_key"
+          },
+          "node": "unlock"
+        },
+        {
+          "if": {
+            "flag": "ch1.house_checked"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.house_door.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.house_door.n2",
+          "next": "n3",
+          "effects": [
+            {
+              "setFlag": "ch1.house_checked"
+            }
+          ]
+        },
+        "n3": {
+          "speaker": null,
+          "text": "dialogue.ch1.house_door.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch1.house_door.again"
+        },
+        "unlock": {
+          "speaker": null,
+          "text": "dialogue.ch2.house_door.unlock",
+          "afterEffects": [
+            {
+              "travel": {
+                "mapId": "house_interior",
+                "spawnId": "entrance"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ch1_nameplate": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "house_nameplate"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.nameplate.n1",
+          "next": "n2",
+          "effects": [
+            {
+              "giveItem": "house_nameplate"
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.nameplate.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch1.nameplate.again"
+        }
+      }
+    },
+    "ch1_other_house": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.other_house.n1"
+        }
+      }
+    },
+    "ch1_neighbor": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch1.neighbor_talked"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "flag": "ch1.house_checked"
+          },
+          "node": "n1"
+        },
+        {
+          "node": "early"
+        }
+      ],
+      "nodes": {
+        "early": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.early"
+        },
+        "n1": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.neighbor.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.n5",
+          "effects": [
+            {
+              "setFlag": "ch1.neighbor_talked"
+            }
+          ]
+        },
+        "after": {
+          "speaker": "character.neighbor",
+          "text": "dialogue.ch1.neighbor.after"
+        }
+      }
+    },
+    "ch1_priest": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "temple_register"
+          },
+          "node": "solved1"
+        },
+        {
+          "if": {
+            "flag": "ch1.priest_talked"
+          },
+          "node": "after"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.priest.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.n4",
+          "next": "n5",
+          "effects": [
+            {
+              "setFlag": "ch1.priest_talked"
+            }
+          ]
+        },
+        "n5": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.n5"
+        },
+        "after": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.after"
+        },
+        "solved1": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.solved1",
+          "next": "solved2"
+        },
+        "solved2": {
+          "speaker": "character.priest",
+          "text": "dialogue.ch1.priest.solved2"
+        }
+      }
+    },
+    "ch1_calendar_sign": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "calendar_note"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.calendar_sign.n1",
+          "next": "n2",
+          "effects": [
+            {
+              "giveItem": "calendar_note"
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.calendar_sign.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch1.calendar_sign.again"
+        }
+      }
+    },
+    "ch1_register_box": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "temple_register"
+          },
+          "node": "reread"
+        },
+        {
+          "node": "locked"
+        }
+      ],
+      "nodes": {
+        "locked": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_box.locked",
+          "effects": [
+            {
+              "openPuzzle": "temple_register"
+            }
+          ]
+        },
+        "reread": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_box.reread"
+        }
+      }
+    },
+    "ch1_register_opened": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_opened.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_opened.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_opened.n3",
+          "next": "n4",
+          "effects": [
+            {
+              "giveItem": "death_register"
+            }
+          ]
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.register_opened.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_opened.n5",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": null,
+          "text": "dialogue.ch1.register_opened.n6"
+        }
+      }
+    },
+    "ch1_cemetery_gate": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.cemetery_gate.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.cemetery_gate.n2"
+        }
+      }
+    },
+    "ch1_old_grave": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.old_grave.n1"
+        }
+      }
+    },
+    "ch1_girl": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.girl.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch1.girl.n2"
+        }
+      }
+    },
+    "ch1_grave": {
+      "start": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "ch1.grave_found"
+              },
+              {
+                "quest": "ch2_house",
+                "status": "active"
+              },
+              {
+                "not": {
+                  "hasItem": "house_key"
+                }
+              }
+            ]
+          },
+          "node": "key1"
+        },
+        {
+          "if": {
+            "flag": "ch1.grave_found"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch1.grave.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch1.grave.n2",
+          "next": "n3",
+          "effects": [
+            {
+              "giveItem": "ren_grave"
+            },
+            {
+              "setFlag": "ch1.grave_found"
+            }
+          ]
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.grave.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch1.grave.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": null,
+          "text": "dialogue.ch1.grave.n5",
+          "next": "n6",
+          "effects": [
+            {
+              "playSound": "bell"
+            }
+          ]
+        },
+        "n6": {
+          "speaker": "character.girl",
+          "text": "dialogue.ch1.grave.n6",
+          "afterEffects": [
+            {
+              "startQuest": "ch2_house"
+            },
+            {
+              "showCard": "ch1_end"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch1.grave.again"
+        },
+        "key1": {
+          "speaker": null,
+          "text": "dialogue.ch2.grave_key.key1",
+          "effects": [
+            {
+              "giveItem": "house_key"
+            }
+          ],
+          "next": "key2"
+        },
+        "key2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.grave_key.key2"
+        }
+      }
+    }
+  }
+}

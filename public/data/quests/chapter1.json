@@ -1,0 +1,63 @@
+{
+  "quests": [
+    {
+      "id": "ch1_empty_town",
+      "title": "quest.ch1_empty_town.title",
+      "description": "quest.ch1_empty_town.desc",
+      "objectives": [
+        {
+          "id": "find_home",
+          "text": "quest.ch1_empty_town.find_home",
+          "completeWhen": {
+            "flag": "ch1.house_checked"
+          }
+        },
+        {
+          "id": "ask_neighbor",
+          "text": "quest.ch1_empty_town.ask_neighbor",
+          "visibleWhen": {
+            "flag": "ch1.house_checked"
+          },
+          "completeWhen": {
+            "flag": "ch1.neighbor_talked"
+          }
+        },
+        {
+          "id": "see_photo",
+          "text": "quest.ch1_empty_town.see_photo",
+          "visibleWhen": {
+            "flag": "ch1.neighbor_talked"
+          },
+          "completeWhen": {
+            "hasItem": "shop_photo"
+          }
+        },
+        {
+          "id": "read_register",
+          "text": "quest.ch1_empty_town.read_register",
+          "visibleWhen": {
+            "flag": "ch1.shopkeeper_asked"
+          },
+          "completeWhen": {
+            "puzzleSolved": "temple_register"
+          }
+        },
+        {
+          "id": "find_grave",
+          "text": "quest.ch1_empty_town.find_grave",
+          "visibleWhen": {
+            "puzzleSolved": "temple_register"
+          },
+          "completeWhen": {
+            "flag": "ch1.grave_found"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter1.completed"
+        }
+      ]
+    }
+  ]
+}

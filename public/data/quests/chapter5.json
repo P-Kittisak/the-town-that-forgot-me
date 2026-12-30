@@ -1,0 +1,53 @@
+{
+  "quests": [
+    {
+      "id": "ch5_school",
+      "title": "quest.ch5_school.title",
+      "description": "quest.ch5_school.desc",
+      "objectives": [
+        {
+          "id": "find_gate",
+          "text": "quest.ch5_school.find_gate",
+          "completeWhen": {
+            "flag": "visited.memory_school"
+          }
+        },
+        {
+          "id": "read_register",
+          "text": "quest.ch5_school.read_register",
+          "visibleWhen": {
+            "flag": "visited.memory_school"
+          },
+          "completeWhen": {
+            "hasItem": "school_register"
+          }
+        },
+        {
+          "id": "open_cabinet",
+          "text": "quest.ch5_school.open_cabinet",
+          "visibleWhen": {
+            "hasItem": "school_register"
+          },
+          "completeWhen": {
+            "puzzleSolved": "school_cabinet"
+          }
+        },
+        {
+          "id": "watch_video",
+          "text": "quest.ch5_school.watch_video",
+          "visibleWhen": {
+            "puzzleSolved": "school_cabinet"
+          },
+          "completeWhen": {
+            "hasItem": "school_video"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter5.completed"
+        }
+      ]
+    }
+  ]
+}

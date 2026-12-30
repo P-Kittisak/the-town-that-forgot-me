@@ -1,0 +1,15 @@
+{
+  "puzzles": [
+    {
+      "id": "station_locker",
+      "type": "code",
+      "title": "puzzle.station_locker.title",
+      "instructions": "puzzle.station_locker.instructions",
+      "clues": ["letter_yui", "timetable_note"],
+      "length": 4,
+      "solution": "2352",
+      "failText": "puzzle.station_locker.fail",
+      "onSolve": [{ "giveItem": "torn_photo" }, { "startDialogue": "station_locker_opened" }]
+    }
+  ]
+}

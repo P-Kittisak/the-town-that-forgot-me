@@ -1,0 +1,102 @@
+{
+  "chapters": [
+    "prologue",
+    "chapter1",
+    "chapter2",
+    "chapter3",
+    "chapter4",
+    "chapter5",
+    "chapter6",
+    "chapter7",
+    "chapter8"
+  ],
+  "newGame": {
+    "location": {
+      "mapId": "station_platform",
+      "spawnId": "start"
+    },
+    "effects": [
+      {
+        "giveItem": "train_ticket"
+      },
+      {
+        "startQuest": "prologue_arrival"
+      },
+      {
+        "showCard": "prologue_title"
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "player",
+      "name": "ending.player.name",
+      "card": "end_player",
+      "requires": {
+        "all": [
+          {
+            "flag": "final.choice",
+            "equals": "truth"
+          },
+          {
+            "flag": "secretEvidence",
+            "atLeast": 6
+          },
+          {
+            "flag": "truthLevel",
+            "atLeast": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "morning",
+      "name": "ending.morning.name",
+      "card": "end_morning",
+      "requires": {
+        "all": [
+          {
+            "flag": "final.choice",
+            "equals": "truth"
+          },
+          {
+            "flag": "truthLevel",
+            "atLeast": 4
+          },
+          {
+            "hasItem": "mother_diary"
+          },
+          {
+            "hasItem": "school_video"
+          },
+          {
+            "hasItem": "facility_record"
+          }
+        ]
+      }
+    },
+    {
+      "id": "promise",
+      "name": "ending.promise.name",
+      "card": "end_promise",
+      "requires": {
+        "flag": "final.choice",
+        "equals": "promise"
+      }
+    },
+    {
+      "id": "other",
+      "name": "ending.other.name",
+      "card": "end_other",
+      "requires": {
+        "flag": "final.choice",
+        "equals": "other"
+      }
+    },
+    {
+      "id": "loop",
+      "name": "ending.loop.name",
+      "card": "end_loop"
+    }
+  ]
+}

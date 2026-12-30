@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "blackboard_note",
+      "category": "document",
+      "name": "item.blackboard_note.name",
+      "description": "item.blackboard_note.desc"
+    },
+    {
+      "id": "school_register",
+      "category": "evidence",
+      "name": "item.school_register.name",
+      "description": "item.school_register.desc"
+    },
+    {
+      "id": "school_video",
+      "category": "evidence",
+      "name": "item.school_video.name",
+      "description": "item.school_video.desc"
+    },
+    {
+      "id": "secret_tally",
+      "category": "evidence",
+      "name": "item.secret_tally.name",
+      "description": "item.secret_tally.desc"
+    },
+    {
+      "id": "mem_classroom",
+      "category": "memory",
+      "name": "item.mem_classroom.name",
+      "description": "item.mem_classroom.desc"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "yui_older",
+      "statement": "hypothesis.yui_older.statement",
+      "availableWhen": {
+        "hasItem": "school_video"
+      },
+      "supporting": [
+        "school_video",
+        "torii_names"
+      ],
+      "feedback": {
+        "supported": "hypothesis.yui_older.supported",
+        "plausible": "hypothesis.yui_older.plausible"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "ch5_title",
+      "kind": "title",
+      "heading": "card.ch5.heading",
+      "title": "card.ch5.title",
+      "subtitle": "card.ch5.subtitle"
+    },
+    {
+      "id": "ch5_end",
+      "kind": "ending",
+      "heading": "card.ch5.heading",
+      "title": "card.ch5.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch5_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch6_title"
+        }
+      ]
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory_school",
+      "mapId": "memory_school",
+      "spawnId": "start"
+    }
+  ]
+}

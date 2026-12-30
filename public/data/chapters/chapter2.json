@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "id": "house_key",
+      "category": "key",
+      "name": "item.house_key.name",
+      "description": "item.house_key.desc"
+    },
+    {
+      "id": "family_photo",
+      "category": "evidence",
+      "name": "item.family_photo.name",
+      "description": "item.family_photo.desc"
+    },
+    {
+      "id": "table_note",
+      "category": "document",
+      "name": "item.table_note.name",
+      "description": "item.table_note.desc"
+    },
+    {
+      "id": "shoes_note",
+      "category": "document",
+      "name": "item.shoes_note.name",
+      "description": "item.shoes_note.desc"
+    },
+    {
+      "id": "mother_diary",
+      "category": "evidence",
+      "name": "item.mother_diary.name",
+      "description": "item.mother_diary.desc"
+    },
+    {
+      "id": "mem_dinner",
+      "category": "memory",
+      "name": "item.mem_dinner.name",
+      "description": "item.mem_dinner.desc"
+    },
+    {
+      "id": "secret_drawing",
+      "category": "evidence",
+      "name": "item.secret_drawing.name",
+      "description": "item.secret_drawing.desc"
+    }
+  ],
+  "hypotheses": [],
+  "cards": [
+    {
+      "id": "ch2_title",
+      "kind": "title",
+      "heading": "card.ch2.heading",
+      "title": "card.ch2.title",
+      "subtitle": "card.ch2.subtitle"
+    },
+    {
+      "id": "ch2_end",
+      "kind": "ending",
+      "heading": "card.ch2.heading",
+      "title": "card.ch2.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch2_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch3_title"
+        }
+      ]
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory_house",
+      "mapId": "memory_house",
+      "spawnId": "entrance"
+    }
+  ]
+}

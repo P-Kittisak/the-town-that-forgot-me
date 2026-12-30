@@ -1,0 +1,336 @@
+{
+  "conversations": {
+    "ch7_log_festival": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "log_festival"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_festival.n1",
+          "effects": [
+            {
+              "giveItem": "log_festival"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_festival.again"
+        }
+      }
+    },
+    "ch7_log_alarm": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "log_alarm"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_alarm.n1",
+          "effects": [
+            {
+              "giveItem": "log_alarm"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_alarm.again"
+        }
+      }
+    },
+    "ch7_log_yui": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "log_yui"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_yui.n1",
+          "effects": [
+            {
+              "giveItem": "log_yui"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_yui.again"
+        }
+      }
+    },
+    "ch7_log_save": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "log_save"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_save.n1",
+          "effects": [
+            {
+              "giveItem": "log_save"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch7.log_save.again"
+        }
+      }
+    },
+    "ch7_kuroda": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "facility_record"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "flag": "ch7.kuroda_talked"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.n3",
+          "effects": [
+            {
+              "giveItem": "kuroda_file"
+            },
+            {
+              "setFlag": "ch7.kuroda_talked"
+            }
+          ],
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch7.kuroda.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.n5"
+        },
+        "again": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.again"
+        },
+        "after": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda.after"
+        }
+      }
+    },
+    "ch7_core_door": {
+      "start": [
+        {
+          "if": {
+            "all": [
+              {
+                "hasItem": "log_festival"
+              },
+              {
+                "hasItem": "log_alarm"
+              },
+              {
+                "hasItem": "log_yui"
+              },
+              {
+                "hasItem": "log_save"
+              }
+            ]
+          },
+          "node": "ready"
+        },
+        {
+          "node": "locked"
+        }
+      ],
+      "nodes": {
+        "locked": {
+          "speaker": null,
+          "text": "dialogue.ch7.core_door.locked"
+        },
+        "ready": {
+          "speaker": null,
+          "text": "dialogue.ch7.core_door.ready",
+          "effects": [
+            {
+              "openPuzzle": "facility_timeline"
+            }
+          ]
+        }
+      }
+    },
+    "ch7_door_opened": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.door_opened.n1"
+        }
+      }
+    },
+    "ch7_core": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "facility_record"
+          },
+          "node": "after1"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.core.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch7.core.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": null,
+          "text": "dialogue.ch7.core.n3",
+          "effects": [
+            {
+              "giveItem": "facility_record"
+            },
+            {
+              "addFlag": "truthLevel",
+              "amount": 2
+            }
+          ],
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch7.core.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": null,
+          "text": "dialogue.ch7.core.n5",
+          "afterEffects": [
+            {
+              "setFlag": "chapter8.started"
+            },
+            {
+              "startQuest": "ch8_last"
+            },
+            {
+              "showCard": "ch7_end"
+            }
+          ]
+        },
+        "after1": {
+          "speaker": null,
+          "text": "dialogue.ch7.core.after1",
+          "afterEffects": [
+            {
+              "enterMemory": "memory_night"
+            }
+          ]
+        }
+      }
+    },
+    "ch7_secret_log": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "secret_log"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch7.secret_log.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch7.secret_log.n2",
+          "effects": [
+            {
+              "giveItem": "secret_log"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch7.secret_log.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch7.secret_log.again"
+        }
+      }
+    }
+  }
+}

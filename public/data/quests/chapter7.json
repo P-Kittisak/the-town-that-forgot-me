@@ -1,0 +1,79 @@
+{
+  "quests": [
+    {
+      "id": "ch7_truth",
+      "title": "quest.ch7_truth.title",
+      "description": "quest.ch7_truth.desc",
+      "objectives": [
+        {
+          "id": "talk_kuroda",
+          "text": "quest.ch7_truth.talk_kuroda",
+          "completeWhen": {
+            "flag": "ch7.kuroda_talked"
+          }
+        },
+        {
+          "id": "read_logs",
+          "text": "quest.ch7_truth.read_logs",
+          "visibleWhen": {
+            "flag": "ch7.kuroda_talked"
+          },
+          "completeWhen": {
+            "all": [
+              {
+                "hasItem": "log_festival"
+              },
+              {
+                "hasItem": "log_alarm"
+              },
+              {
+                "hasItem": "log_yui"
+              },
+              {
+                "hasItem": "log_save"
+              }
+            ]
+          }
+        },
+        {
+          "id": "open_core",
+          "text": "quest.ch7_truth.open_core",
+          "visibleWhen": {
+            "all": [
+              {
+                "hasItem": "log_festival"
+              },
+              {
+                "hasItem": "log_alarm"
+              },
+              {
+                "hasItem": "log_yui"
+              },
+              {
+                "hasItem": "log_save"
+              }
+            ]
+          },
+          "completeWhen": {
+            "puzzleSolved": "facility_timeline"
+          }
+        },
+        {
+          "id": "read_core",
+          "text": "quest.ch7_truth.read_core",
+          "visibleWhen": {
+            "puzzleSolved": "facility_timeline"
+          },
+          "completeWhen": {
+            "hasItem": "facility_record"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter7.completed"
+        }
+      ]
+    }
+  ]
+}

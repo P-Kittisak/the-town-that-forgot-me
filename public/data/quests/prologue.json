@@ -1,0 +1,34 @@
+{
+  "quests": [
+    {
+      "id": "prologue_arrival",
+      "title": "quest.prologue_arrival.title",
+      "description": "quest.prologue_arrival.desc",
+      "objectives": [
+        {
+          "id": "read_letter",
+          "text": "quest.prologue_arrival.read_letter",
+          "completeWhen": { "hasItem": "letter_yui" }
+        },
+        {
+          "id": "open_locker",
+          "text": "quest.prologue_arrival.open_locker",
+          "visibleWhen": { "hasItem": "letter_yui" },
+          "completeWhen": { "puzzleSolved": "station_locker" }
+        },
+        {
+          "id": "leave_station",
+          "text": "quest.prologue_arrival.leave_station",
+          "completeWhen": { "flag": "visited.station_front" }
+        },
+        {
+          "id": "check_phone",
+          "text": "quest.prologue_arrival.check_phone",
+          "visibleWhen": { "flag": "visited.station_front" },
+          "completeWhen": { "flag": "phone_checked" }
+        }
+      ],
+      "onComplete": [{ "setFlag": "prologue.station_done" }]
+    }
+  ]
+}

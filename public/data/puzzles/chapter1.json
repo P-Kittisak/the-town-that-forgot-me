@@ -1,0 +1,43 @@
+{
+  "puzzles": [
+    {
+      "id": "temple_register",
+      "type": "sequence",
+      "title": "puzzle.temple_register.title",
+      "instructions": "puzzle.temple_register.instructions",
+      "clues": [
+        "calendar_note"
+      ],
+      "items": [
+        {
+          "id": "uzuki",
+          "label": "puzzle.temple_register.item.uzuki"
+        },
+        {
+          "id": "mutsuki",
+          "label": "puzzle.temple_register.item.mutsuki"
+        },
+        {
+          "id": "yayoi",
+          "label": "puzzle.temple_register.item.yayoi"
+        },
+        {
+          "id": "kisaragi",
+          "label": "puzzle.temple_register.item.kisaragi"
+        }
+      ],
+      "solution": [
+        "kisaragi",
+        "yayoi",
+        "uzuki",
+        "mutsuki"
+      ],
+      "failText": "puzzle.temple_register.fail",
+      "onSolve": [
+        {
+          "startDialogue": "ch1_register_opened"
+        }
+      ]
+    }
+  ]
+}

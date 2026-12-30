@@ -1,0 +1,33 @@
+{
+  "quests": [
+    {
+      "id": "ch6_other",
+      "title": "quest.ch6_other.title",
+      "description": "quest.ch6_other.desc",
+      "objectives": [
+        {
+          "id": "follow",
+          "text": "quest.ch6_other.follow",
+          "completeWhen": {
+            "flag": "visited.other_core"
+          }
+        },
+        {
+          "id": "face",
+          "text": "quest.ch6_other.face",
+          "visibleWhen": {
+            "flag": "visited.other_core"
+          },
+          "completeWhen": {
+            "flag": "ch6.confronted"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter6.completed"
+        }
+      ]
+    }
+  ]
+}

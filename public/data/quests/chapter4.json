@@ -1,0 +1,33 @@
+{
+  "quests": [
+    {
+      "id": "ch4_call",
+      "title": "quest.ch4_call.title",
+      "description": "quest.ch4_call.desc",
+      "objectives": [
+        {
+          "id": "go_phone",
+          "text": "quest.ch4_call.go_phone",
+          "completeWhen": {
+            "flag": "ch4.call_done"
+          }
+        },
+        {
+          "id": "take_tape",
+          "text": "quest.ch4_call.take_tape",
+          "visibleWhen": {
+            "flag": "ch4.call_done"
+          },
+          "completeWhen": {
+            "hasItem": "voice_tape"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter4.completed"
+        }
+      ]
+    }
+  ]
+}

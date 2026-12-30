@@ -1,0 +1,43 @@
+{
+  "puzzles": [
+    {
+      "id": "shrine_plaques",
+      "type": "sequence",
+      "title": "puzzle.shrine_plaques.title",
+      "instructions": "puzzle.shrine_plaques.instructions",
+      "clues": [
+        "torii_names"
+      ],
+      "items": [
+        {
+          "id": "plum",
+          "label": "puzzle.shrine_plaques.item.plum"
+        },
+        {
+          "id": "cherry",
+          "label": "puzzle.shrine_plaques.item.cherry"
+        },
+        {
+          "id": "pine",
+          "label": "puzzle.shrine_plaques.item.pine"
+        },
+        {
+          "id": "bamboo",
+          "label": "puzzle.shrine_plaques.item.bamboo"
+        }
+      ],
+      "solution": [
+        "pine",
+        "plum",
+        "bamboo",
+        "cherry"
+      ],
+      "failText": "puzzle.shrine_plaques.fail",
+      "onSolve": [
+        {
+          "startDialogue": "ch3_box_opened"
+        }
+      ]
+    }
+  ]
+}

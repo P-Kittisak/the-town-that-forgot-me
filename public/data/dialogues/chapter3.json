@@ -1,0 +1,488 @@
+{
+  "conversations": {
+    "ch3_path_locked": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.path_locked.n1"
+        }
+      }
+    },
+    "ch3_torii_pine": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_pine.n1",
+          "effects": [
+            {
+              "setFlag": "ch3.torii_pine"
+            }
+          ],
+          "next": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "ch3.torii_pine"
+                  },
+                  {
+                    "flag": "ch3.torii_plum"
+                  },
+                  {
+                    "flag": "ch3.torii_bamboo"
+                  },
+                  {
+                    "flag": "ch3.torii_cherry"
+                  },
+                  {
+                    "not": {
+                      "hasItem": "torii_names"
+                    }
+                  }
+                ]
+              },
+              "node": "all"
+            },
+            {
+              "node": null
+            }
+          ]
+        },
+        "all": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_pine.all",
+          "effects": [
+            {
+              "giveItem": "torii_names"
+            }
+          ],
+          "next": "all2"
+        },
+        "all2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.torii_pine.all2"
+        }
+      }
+    },
+    "ch3_torii_plum": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_plum.n1",
+          "effects": [
+            {
+              "setFlag": "ch3.torii_plum"
+            }
+          ],
+          "next": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "ch3.torii_pine"
+                  },
+                  {
+                    "flag": "ch3.torii_plum"
+                  },
+                  {
+                    "flag": "ch3.torii_bamboo"
+                  },
+                  {
+                    "flag": "ch3.torii_cherry"
+                  },
+                  {
+                    "not": {
+                      "hasItem": "torii_names"
+                    }
+                  }
+                ]
+              },
+              "node": "all"
+            },
+            {
+              "node": null
+            }
+          ]
+        },
+        "all": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_plum.all",
+          "effects": [
+            {
+              "giveItem": "torii_names"
+            }
+          ],
+          "next": "all2"
+        },
+        "all2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.torii_plum.all2"
+        }
+      }
+    },
+    "ch3_torii_bamboo": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_bamboo.n1",
+          "effects": [
+            {
+              "setFlag": "ch3.torii_bamboo"
+            }
+          ],
+          "next": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "ch3.torii_pine"
+                  },
+                  {
+                    "flag": "ch3.torii_plum"
+                  },
+                  {
+                    "flag": "ch3.torii_bamboo"
+                  },
+                  {
+                    "flag": "ch3.torii_cherry"
+                  },
+                  {
+                    "not": {
+                      "hasItem": "torii_names"
+                    }
+                  }
+                ]
+              },
+              "node": "all"
+            },
+            {
+              "node": null
+            }
+          ]
+        },
+        "all": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_bamboo.all",
+          "effects": [
+            {
+              "giveItem": "torii_names"
+            }
+          ],
+          "next": "all2"
+        },
+        "all2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.torii_bamboo.all2"
+        }
+      }
+    },
+    "ch3_torii_cherry": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_cherry.n1",
+          "effects": [
+            {
+              "setFlag": "ch3.torii_cherry"
+            }
+          ],
+          "next": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "ch3.torii_pine"
+                  },
+                  {
+                    "flag": "ch3.torii_plum"
+                  },
+                  {
+                    "flag": "ch3.torii_bamboo"
+                  },
+                  {
+                    "flag": "ch3.torii_cherry"
+                  },
+                  {
+                    "not": {
+                      "hasItem": "torii_names"
+                    }
+                  }
+                ]
+              },
+              "node": "all"
+            },
+            {
+              "node": null
+            }
+          ]
+        },
+        "all": {
+          "speaker": null,
+          "text": "dialogue.ch3.torii_cherry.all",
+          "effects": [
+            {
+              "giveItem": "torii_names"
+            }
+          ],
+          "next": "all2"
+        },
+        "all2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.torii_cherry.all2"
+        }
+      }
+    },
+    "ch3_offering_box": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "shrine_plaques"
+          },
+          "node": "empty"
+        },
+        {
+          "if": {
+            "hasItem": "torii_names"
+          },
+          "node": "locked"
+        },
+        {
+          "node": "early"
+        }
+      ],
+      "nodes": {
+        "early": {
+          "speaker": null,
+          "text": "dialogue.ch3.offering_box.early"
+        },
+        "locked": {
+          "speaker": null,
+          "text": "dialogue.ch3.offering_box.locked",
+          "effects": [
+            {
+              "openPuzzle": "shrine_plaques"
+            }
+          ]
+        },
+        "empty": {
+          "speaker": null,
+          "text": "dialogue.ch3.offering_box.empty"
+        }
+      }
+    },
+    "ch3_box_opened": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.box_opened.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch3.box_opened.n2",
+          "effects": [
+            {
+              "giveItem": "shrine_log"
+            },
+            {
+              "addFlag": "truthLevel"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.box_opened.n3"
+        }
+      }
+    },
+    "ch3_ema": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "secret_ema"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch3.ema.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch3.ema.n2",
+          "effects": [
+            {
+              "giveItem": "secret_ema"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ]
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch3.ema.again"
+        }
+      }
+    },
+    "ch3_hina": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch3.name_slip"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "puzzleSolved": "shrine_plaques"
+          },
+          "node": "log1"
+        },
+        {
+          "if": {
+            "flag": "ch3.met_hina"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.hina.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.n4",
+          "effects": [
+            {
+              "setFlag": "ch3.met_hina"
+            }
+          ],
+          "choices": [
+            {
+              "text": "dialogue.ch3.hina.n4.believe",
+              "next": "b1",
+              "effects": [
+                {
+                  "addFlag": "hinaTrust"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch3.hina.n4.doubt",
+              "next": "d1"
+            }
+          ]
+        },
+        "b1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.b1"
+        },
+        "d1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.d1"
+        },
+        "again": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.again"
+        },
+        "log1": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.hina.log1",
+          "next": "log2"
+        },
+        "log2": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.log2",
+          "choices": [
+            {
+              "text": "dialogue.ch3.hina.log2.gentle",
+              "next": "g1",
+              "effects": [
+                {
+                  "addFlag": "hinaTrust"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch3.hina.log2.press",
+              "next": "p1"
+            }
+          ]
+        },
+        "g1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.g1",
+          "next": "slip"
+        },
+        "p1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.p1",
+          "next": "slip"
+        },
+        "slip": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.slip",
+          "effects": [
+            {
+              "setFlag": "ch3.name_slip"
+            }
+          ],
+          "next": "slip2"
+        },
+        "slip2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch3.hina.slip2",
+          "next": "slip3"
+        },
+        "slip3": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.slip3",
+          "afterEffects": [
+            {
+              "setFlag": "chapter4.started"
+            },
+            {
+              "startQuest": "ch4_call"
+            },
+            {
+              "showCard": "ch3_end"
+            }
+          ]
+        },
+        "after": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch3.hina.after"
+        }
+      }
+    }
+  }
+}

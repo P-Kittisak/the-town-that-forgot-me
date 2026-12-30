@@ -1,0 +1,209 @@
+{
+  "conversations": {
+    "ch8_mother": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.mother",
+          "text": "dialogue.ch8.mother.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch8.mother.n2"
+        }
+      }
+    },
+    "ch8_hina": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.hina",
+          "text": "dialogue.ch8.hina.n1"
+        }
+      }
+    },
+    "ch8_other": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.other",
+          "text": "dialogue.ch8.other.n1"
+        }
+      }
+    },
+    "ch8_girl": {
+      "start": [
+        {
+          "if": {
+            "flag": "secretEvidence",
+            "atLeast": 6
+          },
+          "node": "s1"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch8.girl.n1"
+        },
+        "s1": {
+          "speaker": "character.girl",
+          "text": "dialogue.ch8.girl.s1",
+          "next": "s2"
+        },
+        "s2": {
+          "speaker": "character.girl",
+          "text": "dialogue.ch8.girl.s2"
+        }
+      }
+    },
+    "ch8_yui": {
+      "start": [
+        {
+          "if": {
+            "flag": "ending.reached"
+          },
+          "node": "after"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch8.yui.n1",
+          "effects": [
+            {
+              "giveItem": "mem_night"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch8.yui.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.n5",
+          "next": "n6"
+        },
+        "n6": {
+          "speaker": null,
+          "text": "dialogue.ch8.yui.n6",
+          "next": "n7"
+        },
+        "n7": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.n7",
+          "choices": [
+            {
+              "text": "dialogue.ch8.yui.n7.truth",
+              "next": "e_truth",
+              "effects": [
+                {
+                  "setFlag": "final.choice",
+                  "value": "truth"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch8.yui.n7.stay",
+              "next": "e_stay",
+              "effects": [
+                {
+                  "setFlag": "final.choice",
+                  "value": "stay"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch8.yui.n7.promise",
+              "next": "e_promise",
+              "effects": [
+                {
+                  "setFlag": "final.choice",
+                  "value": "promise"
+                }
+              ],
+              "if": {
+                "flag": "yuiTrust",
+                "atLeast": 2
+              }
+            },
+            {
+              "text": "dialogue.ch8.yui.n7.other",
+              "next": "e_other",
+              "effects": [
+                {
+                  "setFlag": "final.choice",
+                  "value": "other"
+                }
+              ],
+              "if": {
+                "flag": "renIdentity",
+                "equals": "doubt"
+              }
+            }
+          ]
+        },
+        "e_truth": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.e_truth",
+          "afterEffects": [
+            {
+              "resolveEnding": true
+            }
+          ]
+        },
+        "e_stay": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.e_stay",
+          "afterEffects": [
+            {
+              "resolveEnding": true
+            }
+          ]
+        },
+        "e_promise": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.e_promise",
+          "afterEffects": [
+            {
+              "resolveEnding": true
+            }
+          ]
+        },
+        "e_other": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch8.yui.e_other",
+          "afterEffects": [
+            {
+              "resolveEnding": true
+            }
+          ]
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.ch8.yui.after"
+        }
+      }
+    }
+  }
+}

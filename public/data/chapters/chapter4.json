@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "id": "voice_tape",
+      "category": "evidence",
+      "name": "item.voice_tape.name",
+      "description": "item.voice_tape.desc"
+    },
+    {
+      "id": "secret_timetable",
+      "category": "evidence",
+      "name": "item.secret_timetable.name",
+      "description": "item.secret_timetable.desc"
+    }
+  ],
+  "hypotheses": [],
+  "cards": [
+    {
+      "id": "ch4_title",
+      "kind": "title",
+      "heading": "card.ch4.heading",
+      "title": "card.ch4.title",
+      "subtitle": "card.ch4.subtitle"
+    },
+    {
+      "id": "ch4_end",
+      "kind": "ending",
+      "heading": "card.ch4.heading",
+      "title": "card.ch4.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch4_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch5_title"
+        }
+      ]
+    }
+  ],
+  "memories": []
+}

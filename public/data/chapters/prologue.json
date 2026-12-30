@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "id": "train_ticket",
+      "category": "key",
+      "name": "item.train_ticket.name",
+      "description": "item.train_ticket.desc"
+    },
+    {
+      "id": "letter_yui",
+      "category": "evidence",
+      "name": "item.letter_yui.name",
+      "description": "item.letter_yui.desc"
+    },
+    {
+      "id": "timetable_note",
+      "category": "document",
+      "name": "item.timetable_note.name",
+      "description": "item.timetable_note.desc"
+    },
+    {
+      "id": "torn_photo",
+      "category": "evidence",
+      "name": "item.torn_photo.name",
+      "description": "item.torn_photo.desc"
+    },
+    {
+      "id": "phone_call_voice",
+      "category": "evidence",
+      "name": "item.phone_call_voice.name",
+      "description": "item.phone_call_voice.desc"
+    },
+    {
+      "id": "phone_seven_rings",
+      "category": "evidence",
+      "name": "item.phone_seven_rings.name",
+      "description": "item.phone_seven_rings.desc"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "been_here",
+      "statement": "hypothesis.been_here.statement",
+      "supporting": [
+        "torn_photo",
+        "letter_yui"
+      ],
+      "feedback": {
+        "supported": "hypothesis.been_here.supported",
+        "plausible": "hypothesis.been_here.plausible"
+      }
+    },
+    {
+      "id": "yui_wrote",
+      "statement": "hypothesis.yui_wrote.statement",
+      "supporting": [
+        "letter_yui",
+        "yui_diary"
+      ],
+      "feedback": {
+        "plausible": "hypothesis.yui_wrote.plausible"
+      }
+    },
+    {
+      "id": "caller_yui",
+      "statement": "hypothesis.caller_yui.statement",
+      "availableWhen": {
+        "flag": "phone_checked"
+      },
+      "supporting": [
+        "phone_call_voice",
+        "letter_yui",
+        "yui_diary"
+      ],
+      "feedback": {
+        "plausible": "hypothesis.caller_yui.plausible",
+        "contradicted": "hypothesis.caller_yui.contradicted"
+      },
+      "contradicting": [
+        "voice_tape"
+      ]
+    },
+    {
+      "id": "caller_wrong",
+      "statement": "hypothesis.caller_wrong.statement",
+      "availableWhen": {
+        "flag": "phone_checked"
+      },
+      "supporting": [
+        "phone_seven_rings"
+      ],
+      "contradicting": [
+        "phone_call_voice"
+      ],
+      "feedback": {
+        "supported": "hypothesis.caller_wrong.supported",
+        "contradicted": "hypothesis.caller_wrong.contradicted"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "prologue_title",
+      "kind": "title",
+      "heading": "card.prologue.heading",
+      "title": "card.prologue.title",
+      "subtitle": "card.prologue.subtitle"
+    }
+  ]
+}

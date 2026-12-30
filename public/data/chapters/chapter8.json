@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "mem_night",
+      "category": "memory",
+      "name": "item.mem_night.name",
+      "description": "item.mem_night.desc"
+    }
+  ],
+  "hypotheses": [],
+  "cards": [
+    {
+      "id": "ch8_title",
+      "kind": "title",
+      "heading": "card.ch8.heading",
+      "title": "card.ch8.title",
+      "subtitle": "card.ch8.subtitle"
+    },
+    {
+      "id": "end_morning",
+      "kind": "finale",
+      "heading": "card.end_morning.heading",
+      "title": "card.end_morning.title",
+      "subtitle": "card.end_morning.subtitle",
+      "lines": [
+        "card.end_morning.line1",
+        "card.end_morning.line2",
+        "card.end_morning.line3"
+      ]
+    },
+    {
+      "id": "end_promise",
+      "kind": "finale",
+      "heading": "card.end_promise.heading",
+      "title": "card.end_promise.title",
+      "subtitle": "card.end_promise.subtitle",
+      "lines": [
+        "card.end_promise.line1",
+        "card.end_promise.line2",
+        "card.end_promise.line3"
+      ]
+    },
+    {
+      "id": "end_other",
+      "kind": "finale",
+      "heading": "card.end_other.heading",
+      "title": "card.end_other.title",
+      "subtitle": "card.end_other.subtitle",
+      "lines": [
+        "card.end_other.line1",
+        "card.end_other.line2",
+        "card.end_other.line3"
+      ]
+    },
+    {
+      "id": "end_player",
+      "kind": "finale",
+      "heading": "card.end_player.heading",
+      "title": "card.end_player.title",
+      "subtitle": "card.end_player.subtitle",
+      "lines": [
+        "card.end_player.line1",
+        "card.end_player.line2",
+        "card.end_player.line3"
+      ]
+    },
+    {
+      "id": "end_loop",
+      "kind": "finale",
+      "heading": "card.end_loop.heading",
+      "title": "card.end_loop.title",
+      "subtitle": "card.end_loop.subtitle",
+      "lines": [
+        "card.end_loop.line1",
+        "card.end_loop.line2",
+        "card.end_loop.line3"
+      ]
+    }
+  ],
+  "memories": [
+    {
+      "id": "memory_night",
+      "mapId": "memory_night",
+      "spawnId": "start"
+    }
+  ]
+}

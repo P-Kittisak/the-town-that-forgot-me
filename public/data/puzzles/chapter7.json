@@ -1,0 +1,46 @@
+{
+  "puzzles": [
+    {
+      "id": "facility_timeline",
+      "type": "sequence",
+      "title": "puzzle.facility_timeline.title",
+      "instructions": "puzzle.facility_timeline.instructions",
+      "clues": [
+        "log_festival",
+        "log_alarm",
+        "log_yui",
+        "log_save"
+      ],
+      "items": [
+        {
+          "id": "alarm",
+          "label": "puzzle.facility_timeline.item.alarm"
+        },
+        {
+          "id": "save",
+          "label": "puzzle.facility_timeline.item.save"
+        },
+        {
+          "id": "festival",
+          "label": "puzzle.facility_timeline.item.festival"
+        },
+        {
+          "id": "yui",
+          "label": "puzzle.facility_timeline.item.yui"
+        }
+      ],
+      "solution": [
+        "festival",
+        "alarm",
+        "yui",
+        "save"
+      ],
+      "failText": "puzzle.facility_timeline.fail",
+      "onSolve": [
+        {
+          "startDialogue": "ch7_door_opened"
+        }
+      ]
+    }
+  ]
+}

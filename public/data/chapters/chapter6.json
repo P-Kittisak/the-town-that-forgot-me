@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "id": "secret_sign",
+      "category": "evidence",
+      "name": "item.secret_sign.name",
+      "description": "item.secret_sign.desc"
+    },
+    {
+      "id": "other_claim",
+      "category": "evidence",
+      "name": "item.other_claim.name",
+      "description": "item.other_claim.desc"
+    }
+  ],
+  "hypotheses": [],
+  "cards": [
+    {
+      "id": "ch6_title",
+      "kind": "title",
+      "heading": "card.ch6.heading",
+      "title": "card.ch6.title",
+      "subtitle": "card.ch6.subtitle"
+    },
+    {
+      "id": "ch6_end",
+      "kind": "ending",
+      "heading": "card.ch6.heading",
+      "title": "card.ch6.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch6_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch7_title"
+        }
+      ]
+    }
+  ],
+  "memories": []
+}

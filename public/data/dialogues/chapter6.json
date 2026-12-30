@@ -1,0 +1,371 @@
+{
+  "conversations": {
+    "ch6_exit_west": {
+      "start": [
+        {
+          "if": {
+            "not": {
+              "flag": "ch6.step",
+              "atLeast": 1
+            }
+          },
+          "node": "right"
+        },
+        {
+          "node": "wrong"
+        }
+      ],
+      "nodes": {
+        "right": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_west.right",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 1
+            },
+            {
+              "travel": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            }
+          ]
+        },
+        "wrong": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_west.wrong",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 0
+            },
+            {
+              "travel": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ch6_exit_north": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch6.step",
+            "equals": 1
+          },
+          "node": "right"
+        },
+        {
+          "node": "wrong"
+        }
+      ],
+      "nodes": {
+        "right": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_north.right",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 2
+            },
+            {
+              "travel": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            }
+          ]
+        },
+        "wrong": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_north.wrong",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 0
+            },
+            {
+              "travel": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ch6_exit_east": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch6.step",
+            "equals": 2
+          },
+          "node": "right"
+        },
+        {
+          "node": "wrong"
+        }
+      ],
+      "nodes": {
+        "right": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_east.right",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 3
+            },
+            {
+              "travel": {
+                "mapId": "other_core",
+                "spawnId": "start"
+              }
+            }
+          ]
+        },
+        "wrong": {
+          "speaker": null,
+          "text": "dialogue.ch6.exit_east.wrong",
+          "afterEffects": [
+            {
+              "setFlag": "ch6.step",
+              "value": 0
+            },
+            {
+              "travel": {
+                "mapId": "other_side",
+                "spawnId": "center"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ch6_girl": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch6.girl.n1"
+        }
+      }
+    },
+    "ch6_shopkeeper": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch6.shopkeeper.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.shopkeeper",
+          "text": "dialogue.ch6.shopkeeper.n2"
+        }
+      }
+    },
+    "ch6_sign": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "secret_sign"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch6.sign.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch6.sign.n2",
+          "effects": [
+            {
+              "giveItem": "secret_sign"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch6.sign.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch6.sign.again"
+        }
+      }
+    },
+    "ch6_mirror": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch6.mirror.n1"
+        }
+      }
+    },
+    "ch6_other_ren": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch6.confronted"
+          },
+          "node": "after"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch6.other_ren.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch6.other_ren.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.n5",
+          "choices": [
+            {
+              "text": "dialogue.ch6.other_ren.n5.deny",
+              "next": "x1",
+              "effects": [
+                {
+                  "setFlag": "renIdentity",
+                  "value": "self"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch6.other_ren.n5.doubt",
+              "next": "x2",
+              "effects": [
+                {
+                  "setFlag": "renIdentity",
+                  "value": "doubt"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch6.other_ren.n5.ask",
+              "next": "x3",
+              "effects": [
+                {
+                  "setFlag": "renIdentity",
+                  "value": "self"
+                },
+                {
+                  "addFlag": "truthLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "x1": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.x1",
+          "next": "fin"
+        },
+        "x2": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.x2",
+          "next": "fin"
+        },
+        "x3": {
+          "speaker": "character.other",
+          "text": "dialogue.ch6.other_ren.x3",
+          "next": "fin"
+        },
+        "fin": {
+          "speaker": null,
+          "text": "dialogue.ch6.other_ren.fin",
+          "effects": [
+            {
+              "setFlag": "ch6.confronted"
+            },
+            {
+              "giveItem": "other_claim"
+            }
+          ],
+          "next": "fin2"
+        },
+        "fin2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch6.other_ren.fin2",
+          "afterEffects": [
+            {
+              "setFlag": "chapter7.started"
+            },
+            {
+              "startQuest": "ch7_truth"
+            },
+            {
+              "showCard": "ch6_end"
+            }
+          ]
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.ch6.other_ren.after"
+        }
+      }
+    },
+    "ch7_kuroda_core": {
+      "start": "k1",
+      "nodes": {
+        "k1": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda_core.k1",
+          "next": "k2"
+        },
+        "k2": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda_core.k2",
+          "next": "k3"
+        },
+        "k3": {
+          "speaker": "character.kuroda",
+          "text": "dialogue.ch7.kuroda_core.k3",
+          "afterEffects": [
+            {
+              "travel": {
+                "mapId": "underground",
+                "spawnId": "start"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

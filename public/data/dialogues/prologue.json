@@ -1,0 +1,589 @@
+{
+  "conversations": {
+    "station_notice_board": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.notice_board.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.notice_board.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": null,
+          "text": "dialogue.prologue.notice_board.n3"
+        }
+      }
+    },
+    "station_timetable": {
+      "start": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "chapter4.started"
+              },
+              {
+                "not": {
+                  "hasItem": "secret_timetable"
+                }
+              }
+            ]
+          },
+          "node": "s1"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.prologue.timetable.n1",
+          "effects": [
+            {
+              "giveItem": "timetable_note"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.timetable.n2"
+        },
+        "s1": {
+          "speaker": null,
+          "text": "dialogue.ch4.timetable.s1",
+          "effects": [
+            {
+              "giveItem": "secret_timetable"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ],
+          "next": "s2"
+        },
+        "s2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch4.timetable.s2"
+        }
+      }
+    },
+    "station_bench": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "letter_yui"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.prologue.bench.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.yui_letter",
+          "text": "dialogue.prologue.bench.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.yui_letter",
+          "text": "dialogue.prologue.bench.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.bench.n4",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": null,
+          "text": "dialogue.prologue.bench.n5",
+          "effects": [
+            {
+              "giveItem": "letter_yui"
+            }
+          ]
+        },
+        "again": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.bench.again"
+        }
+      }
+    },
+    "station_locker": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "station_locker"
+          },
+          "node": "empty"
+        },
+        {
+          "if": {
+            "hasItem": "letter_yui"
+          },
+          "node": "try"
+        },
+        {
+          "node": "locked1"
+        }
+      ],
+      "nodes": {
+        "locked1": {
+          "speaker": null,
+          "text": "dialogue.prologue.locker.locked1",
+          "next": "locked2"
+        },
+        "locked2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.locker.locked2"
+        },
+        "try": {
+          "speaker": null,
+          "text": "dialogue.prologue.locker.try",
+          "effects": [
+            {
+              "openPuzzle": "station_locker"
+            }
+          ]
+        },
+        "empty": {
+          "speaker": null,
+          "text": "dialogue.prologue.locker.empty"
+        }
+      }
+    },
+    "station_locker_opened": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.prologue.locker_opened.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.locker_opened.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.locker_opened.n3"
+        }
+      }
+    },
+    "station_sign": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.prologue.sign.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.sign.n2"
+        }
+      }
+    },
+    "public_telephone": {
+      "start": [
+        {
+          "if": {
+            "all": [
+              {
+                "quest": "ch4_call",
+                "status": "active"
+              },
+              {
+                "not": {
+                  "flag": "ch4.call_done"
+                }
+              }
+            ]
+          },
+          "node": "c1"
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "ch4.call_done"
+              },
+              {
+                "not": {
+                  "hasItem": "voice_tape"
+                }
+              }
+            ]
+          },
+          "node": "tape1"
+        },
+        {
+          "if": {
+            "flag": "phone_checked"
+          },
+          "node": "after"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.n2",
+          "next": "n3",
+          "effects": [
+            {
+              "playSound": "phone"
+            }
+          ]
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.telephone.n3",
+          "choices": [
+            {
+              "text": "dialogue.prologue.telephone.choice_answer",
+              "next": "answer1",
+              "effects": [
+                {
+                  "setFlag": "phone_checked"
+                },
+                {
+                  "setFlag": "phone_answered"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.prologue.telephone.choice_ignore",
+              "next": "ignore1",
+              "effects": [
+                {
+                  "setFlag": "phone_checked"
+                }
+              ]
+            }
+          ]
+        },
+        "answer1": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.answer1",
+          "next": [
+            {
+              "if": {
+                "flag": "loop.count",
+                "atLeast": 1
+              },
+              "node": "answer2_loop"
+            },
+            {
+              "node": "answer2"
+            }
+          ]
+        },
+        "answer2": {
+          "speaker": "character.unknown",
+          "text": "dialogue.prologue.telephone.answer2",
+          "effects": [
+            {
+              "giveItem": "phone_call_voice"
+            }
+          ],
+          "next": "answer3"
+        },
+        "answer3": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.answer3"
+        },
+        "ignore1": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.ignore1",
+          "effects": [
+            {
+              "giveItem": "phone_seven_rings"
+            }
+          ],
+          "next": "ignore2"
+        },
+        "ignore2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.telephone.ignore2"
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.prologue.telephone.after"
+        },
+        "answer2_loop": {
+          "speaker": "character.unknown",
+          "text": "dialogue.prologue.telephone.answer2_loop",
+          "effects": [
+            {
+              "giveItem": "phone_call_voice"
+            }
+          ],
+          "next": "answer3"
+        },
+        "c1": {
+          "speaker": null,
+          "text": "dialogue.ch4.call.c1",
+          "effects": [
+            {
+              "playSound": "phone"
+            }
+          ],
+          "next": "c2"
+        },
+        "c2": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.c2",
+          "next": "c3"
+        },
+        "c3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch4.call.c3",
+          "next": [
+            {
+              "if": {
+                "flag": "phone_answered"
+              },
+              "node": "c4a"
+            },
+            {
+              "node": "c4b"
+            }
+          ]
+        },
+        "c4a": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.c4a",
+          "next": "c5"
+        },
+        "c4b": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.c4b",
+          "next": "c5"
+        },
+        "c5": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.c5",
+          "choices": [
+            {
+              "text": "dialogue.ch4.call.c5.why",
+              "next": "w1",
+              "effects": [
+                {
+                  "addFlag": "truthLevel"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch4.call.c5.refuse",
+              "next": "r1",
+              "effects": [
+                {
+                  "addFlag": "memoryIntegrity"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch4.call.c5.agree",
+              "next": "a1",
+              "effects": [
+                {
+                  "addFlag": "memoryIntegrity",
+                  "amount": -1
+                },
+                {
+                  "setFlag": "ch4.agreed"
+                }
+              ]
+            }
+          ]
+        },
+        "w1": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.w1",
+          "next": "end1"
+        },
+        "r1": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.r1",
+          "next": "end1"
+        },
+        "a1": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.a1",
+          "next": "end1"
+        },
+        "end1": {
+          "speaker": "character.voice",
+          "text": "dialogue.ch4.call.end1",
+          "effects": [
+            {
+              "setFlag": "ch4.call_done"
+            }
+          ],
+          "next": "end2"
+        },
+        "end2": {
+          "speaker": null,
+          "text": "dialogue.ch4.call.end2"
+        },
+        "tape1": {
+          "speaker": null,
+          "text": "dialogue.ch4.call.tape1",
+          "effects": [
+            {
+              "giveItem": "voice_tape"
+            }
+          ],
+          "next": "tape2"
+        },
+        "tape2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch4.call.tape2",
+          "afterEffects": [
+            {
+              "setFlag": "chapter5.started"
+            },
+            {
+              "startQuest": "ch5_school"
+            },
+            {
+              "showCard": "ch4_end"
+            }
+          ]
+        }
+      }
+    },
+    "station_master": {
+      "start": [
+        {
+          "if": {
+            "flag": "chapter1.started"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "flag": "loop.count",
+            "atLeast": 1
+          },
+          "node": "loop1"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.station_master.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.station_master.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.station_master.n3"
+        },
+        "after": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.station_master.after"
+        },
+        "loop1": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.station_master.loop1"
+        }
+      }
+    },
+    "prologue_leave": {
+      "start": [
+        {
+          "if": {
+            "quest": "prologue_arrival",
+            "status": "completed"
+          },
+          "node": "end1"
+        },
+        {
+          "node": "not_yet"
+        }
+      ],
+      "nodes": {
+        "not_yet": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.leave.not_yet"
+        },
+        "end1": {
+          "speaker": null,
+          "text": "dialogue.prologue.leave.end1",
+          "effects": [
+            {
+              "playSound": "train"
+            }
+          ],
+          "next": "end2"
+        },
+        "end2": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.leave.end2",
+          "next": "end3"
+        },
+        "end3": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.leave.end3",
+          "next": "end4"
+        },
+        "end4": {
+          "speaker": "character.station_master",
+          "text": "dialogue.prologue.leave.end4",
+          "next": "end5"
+        },
+        "end5": {
+          "speaker": "character.ren",
+          "text": "dialogue.prologue.leave.end5",
+          "afterEffects": [
+            {
+              "setFlag": "chapter1.started"
+            },
+            {
+              "startQuest": "ch1_empty_town"
+            },
+            {
+              "travel": {
+                "mapId": "town_street",
+                "spawnId": "from_station"
+              }
+            },
+            {
+              "showCard": "ch1_title"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

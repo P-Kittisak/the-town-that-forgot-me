@@ -1,0 +1,63 @@
+{
+  "quests": [
+    {
+      "id": "ch2_house",
+      "title": "quest.ch2_house.title",
+      "description": "quest.ch2_house.desc",
+      "objectives": [
+        {
+          "id": "get_key",
+          "text": "quest.ch2_house.get_key",
+          "completeWhen": {
+            "hasItem": "house_key"
+          }
+        },
+        {
+          "id": "enter_house",
+          "text": "quest.ch2_house.enter_house",
+          "visibleWhen": {
+            "hasItem": "house_key"
+          },
+          "completeWhen": {
+            "flag": "visited.house_interior"
+          }
+        },
+        {
+          "id": "count_family",
+          "text": "quest.ch2_house.count_family",
+          "visibleWhen": {
+            "flag": "visited.house_interior"
+          },
+          "completeWhen": {
+            "puzzleSolved": "house_drawer"
+          }
+        },
+        {
+          "id": "touch_photo",
+          "text": "quest.ch2_house.touch_photo",
+          "visibleWhen": {
+            "puzzleSolved": "house_drawer"
+          },
+          "completeWhen": {
+            "hasItem": "mem_dinner"
+          }
+        },
+        {
+          "id": "see_change",
+          "text": "quest.ch2_house.see_change",
+          "visibleWhen": {
+            "hasItem": "mem_dinner"
+          },
+          "completeWhen": {
+            "flag": "ch2.photo_changed"
+          }
+        }
+      ],
+      "onComplete": [
+        {
+          "setFlag": "chapter2.completed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "conversations": {
+    "ch2_family_photo": {
+      "start": [
+        {
+          "if": {
+            "flag": "ch2.photo_changed"
+          },
+          "node": "after"
+        },
+        {
+          "if": {
+            "hasItem": "mem_dinner"
+          },
+          "node": "changed1"
+        },
+        {
+          "if": {
+            "puzzleSolved": "house_drawer"
+          },
+          "node": "glow1"
+        },
+        {
+          "if": {
+            "hasItem": "family_photo"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.n2",
+          "effects": [
+            {
+              "giveItem": "family_photo"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.family_photo.n3"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.again"
+        },
+        "glow1": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.glow1",
+          "next": "glow2"
+        },
+        "glow2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.family_photo.glow2",
+          "afterEffects": [
+            {
+              "enterMemory": "memory_house"
+            }
+          ]
+        },
+        "changed1": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.changed1",
+          "next": "changed2"
+        },
+        "changed2": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.changed2",
+          "effects": [
+            {
+              "setFlag": "ch2.photo_changed"
+            }
+          ],
+          "next": "changed3"
+        },
+        "changed3": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.family_photo.changed3",
+          "afterEffects": [
+            {
+              "setFlag": "chapter3.started"
+            },
+            {
+              "startQuest": "ch3_shrine"
+            },
+            {
+              "showCard": "ch2_end"
+            }
+          ]
+        },
+        "after": {
+          "speaker": null,
+          "text": "dialogue.ch2.family_photo.after"
+        }
+      }
+    },
+    "ch2_table": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "table_note"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.table.n1",
+          "effects": [
+            {
+              "giveItem": "table_note"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.table.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch2.table.again"
+        }
+      }
+    },
+    "ch2_shoes": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "shoes_note"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.shoes.n1",
+          "effects": [
+            {
+              "giveItem": "shoes_note"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.shoes.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch2.shoes.again"
+        }
+      }
+    },
+    "ch2_drawer": {
+      "start": [
+        {
+          "if": {
+            "puzzleSolved": "house_drawer"
+          },
+          "node": "empty"
+        },
+        {
+          "node": "locked"
+        }
+      ],
+      "nodes": {
+        "locked": {
+          "speaker": null,
+          "text": "dialogue.ch2.drawer.locked",
+          "effects": [
+            {
+              "openPuzzle": "house_drawer"
+            }
+          ]
+        },
+        "empty": {
+          "speaker": null,
+          "text": "dialogue.ch2.drawer.empty"
+        }
+      }
+    },
+    "ch2_drawer_opened": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.drawer_opened.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": null,
+          "text": "dialogue.ch2.drawer_opened.n2",
+          "effects": [
+            {
+              "giveItem": "mother_diary"
+            },
+            {
+              "addFlag": "truthLevel"
+            }
+          ],
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.mother_diary",
+          "text": "dialogue.ch2.drawer_opened.n3",
+          "next": "n4"
+        },
+        "n4": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.drawer_opened.n4"
+        }
+      }
+    },
+    "ch2_futon": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "secret_drawing"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.futon.n1",
+          "effects": [
+            {
+              "giveItem": "secret_drawing"
+            },
+            {
+              "addFlag": "secretEvidence"
+            }
+          ],
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.futon.n2"
+        },
+        "again": {
+          "speaker": null,
+          "text": "dialogue.ch2.futon.again"
+        }
+      }
+    },
+    "ch2_mem_mother": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "character.mother",
+          "text": "dialogue.ch2.mem_mother.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.mother",
+          "text": "dialogue.ch2.mem_mother.n2"
+        }
+      }
+    },
+    "ch2_mem_table": {
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": null,
+          "text": "dialogue.ch2.mem_table.n1"
+        }
+      }
+    },
+    "ch2_mem_yui": {
+      "start": [
+        {
+          "if": {
+            "hasItem": "mem_dinner"
+          },
+          "node": "again"
+        },
+        {
+          "node": "n1"
+        }
+      ],
+      "nodes": {
+        "n1": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch2.mem_yui.n1",
+          "next": "n2"
+        },
+        "n2": {
+          "speaker": "character.ren",
+          "text": "dialogue.ch2.mem_yui.n2",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch2.mem_yui.n3",
+          "choices": [
+            {
+              "text": "dialogue.ch2.mem_yui.n3.kind",
+              "next": "n4a",
+              "effects": [
+                {
+                  "addFlag": "yuiTrust"
+                }
+              ]
+            },
+            {
+              "text": "dialogue.ch2.mem_yui.n3.doubt",
+              "next": "n4b"
+            }
+          ]
+        },
+        "n4a": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch2.mem_yui.n4a",
+          "next": "n5"
+        },
+        "n4b": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch2.mem_yui.n4b",
+          "next": "n5"
+        },
+        "n5": {
+          "speaker": null,
+          "text": "dialogue.ch2.mem_yui.n5",
+          "effects": [
+            {
+              "giveItem": "mem_dinner"
+            },
+            {
+              "addFlag": "memoryIntegrity"
+            }
+          ]
+        },
+        "again": {
+          "speaker": "character.yui",
+          "text": "dialogue.ch2.mem_yui.again"
+        }
+      }
+    }
+  }
+}

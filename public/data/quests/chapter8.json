@@ -1,0 +1,28 @@
+{
+  "quests": [
+    {
+      "id": "ch8_last",
+      "title": "quest.ch8_last.title",
+      "description": "quest.ch8_last.desc",
+      "objectives": [
+        {
+          "id": "open_memory",
+          "text": "quest.ch8_last.open_memory",
+          "completeWhen": {
+            "flag": "visited.memory_night"
+          }
+        },
+        {
+          "id": "face_yui",
+          "text": "quest.ch8_last.face_yui",
+          "visibleWhen": {
+            "flag": "visited.memory_night"
+          },
+          "completeWhen": {
+            "flag": "ending.reached"
+          }
+        }
+      ]
+    }
+  ]
+}

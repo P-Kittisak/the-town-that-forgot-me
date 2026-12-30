@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "id": "kuroda_file",
+      "category": "evidence",
+      "name": "item.kuroda_file.name",
+      "description": "item.kuroda_file.desc"
+    },
+    {
+      "id": "log_festival",
+      "category": "document",
+      "name": "item.log_festival.name",
+      "description": "item.log_festival.desc"
+    },
+    {
+      "id": "log_alarm",
+      "category": "document",
+      "name": "item.log_alarm.name",
+      "description": "item.log_alarm.desc"
+    },
+    {
+      "id": "log_yui",
+      "category": "document",
+      "name": "item.log_yui.name",
+      "description": "item.log_yui.desc"
+    },
+    {
+      "id": "log_save",
+      "category": "document",
+      "name": "item.log_save.name",
+      "description": "item.log_save.desc"
+    },
+    {
+      "id": "facility_record",
+      "category": "evidence",
+      "name": "item.facility_record.name",
+      "description": "item.facility_record.desc"
+    },
+    {
+      "id": "secret_log",
+      "category": "evidence",
+      "name": "item.secret_log.name",
+      "description": "item.secret_log.desc"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "never_left",
+      "statement": "hypothesis.never_left.statement",
+      "availableWhen": {
+        "hasItem": "facility_record"
+      },
+      "supporting": [
+        "facility_record",
+        "death_register",
+        "shop_photo"
+      ],
+      "feedback": {
+        "supported": "hypothesis.never_left.supported",
+        "plausible": "hypothesis.never_left.plausible"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "ch7_title",
+      "kind": "title",
+      "heading": "card.ch7.heading",
+      "title": "card.ch7.title",
+      "subtitle": "card.ch7.subtitle"
+    },
+    {
+      "id": "ch7_end",
+      "kind": "ending",
+      "heading": "card.ch7.heading",
+      "title": "card.ch7.title",
+      "subtitle": "card.ch1_end.subtitle",
+      "lines": [
+        "card.ch7_end.line1"
+      ],
+      "onDismiss": [
+        {
+          "showCard": "ch8_title"
+        }
+      ]
+    }
+  ],
+  "memories": []
+}

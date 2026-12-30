@@ -1,0 +1,21 @@
+{
+  "puzzles": [
+    {
+      "id": "school_cabinet",
+      "type": "code",
+      "title": "puzzle.school_cabinet.title",
+      "instructions": "puzzle.school_cabinet.instructions",
+      "clues": [
+        "blackboard_note"
+      ],
+      "length": 4,
+      "solution": "0715",
+      "failText": "puzzle.school_cabinet.fail",
+      "onSolve": [
+        {
+          "startDialogue": "ch5_video"
+        }
+      ]
+    }
+  ]
+}
