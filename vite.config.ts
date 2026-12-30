@@ -7,9 +7,12 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   server: {
+    // พอร์ตของเกมนี้เกมเดียว ไม่ใช้ 5173 ซึ่งเป็นค่าเริ่มของ Vite : เกมอื่นที่เปิดค้างไว้จะไม่ถูกเข้าใจผิดว่าเป็นเกมนี้
+    port: 5183,
+    strictPort: true,
     watch: {
       // ไฟล์ Test และผลการรันไม่ใช่ส่วนของเกม : แก้แล้วต้องไม่ทำให้หน้าเกมที่เปิดอยู่โหลดใหม่
-      ignored: ['**/tests/**', '**/test-results/**', '**/playwright-report/**'],
+      ignored: ['**/tests/**', '**/test-results/**', '**/playwright-report/**', '**/look/**', '**/look-v1/**', '**/art/**', '**/docs/**'],
     },
   },
   build: {

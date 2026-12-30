@@ -4,13 +4,17 @@
 
 ## สถานะ
 
+**กำลังทำใหม่ทั้งเกมบน Branch `remake` (เริ่ม 2026-12-30)** รุ่นแรกด้านล่างเล่นจบได้และผ่าน Test แต่ภาพเป็นสี่เหลี่ยมที่วาดด้วยโค้ด ไม่มีใครฟังเสียง และบทสั้นมาก หน้าเว็บสาธารณะจึงปิดไว้จนกว่ารุ่นใหม่จะผ่านตาผู้ใช้ แผนและสถานะล่าสุดอยู่ใน [docs/PROGRESS.md](docs/PROGRESS.md) (อ่านก่อนทำงานทุกครั้ง), [docs/DESIGN.md](docs/DESIGN.md), [docs/PLAN.md](docs/PLAN.md) และ [docs/ART.md](docs/ART.md)
+
+ตารางนี้คือสถานะของรุ่นแรก
+
 | Phase | สถานะ | สิ่งที่ได้ |
 |---|---|---|
 | 1 Foundation | เสร็จ | เดินสำรวจ, การชน, เปลี่ยนแผนที่, บทสนทนา, Input คีย์บอร์ดและจอสัมผัส, สองภาษา |
 | 2 Core Gameplay | เสร็จ | Inventory, ภารกิจ, กระดานสืบสวน, ปริศนา, Story Flag, Save / Load |
 | 3 Vertical Slice | เสร็จ | Prologue และ Chapter 1 เล่นจบได้, เมือง 3 แผนที่, ตัวละคร, ปริศนาเรียงลำดับ, เสียง, ฉากเปิด / จบ Chapter |
 | 4 Full Story Production | เสร็จ | Chapter 2 ถึง 8 แบบกระชับ, Memory Fragment, เส้นเรื่องแยกตามตัวแปรเนื้อเรื่อง, ฉากจบ 5 แบบ |
-| 5 Polish & Release | เสร็จ ยกเว้น Deploy | ทดสอบทุกเส้นเรื่อง, แก้บั๊ก, ปรับ UI / UX, ปรับบนมือถือ, ทดสอบ Save / Load, เตรียมไฟล์สำหรับ Deploy (ยังไม่ได้นำขึ้น Web) |
+| 5 Polish & Release | ผ่าน Test | ทดสอบทุกเส้นเรื่อง, แก้บั๊ก, ทดสอบ Save / Load, นำขึ้น GitHub Pages แล้วปิดเมื่อ 2026-12-30 หน้าจอบนมือถือยังมีส่วนที่ถูกตัด และยังไม่มีใครเล่นหรือฟังเสียงจริง |
 
 เนื้อหาที่เล่นได้ตอนนี้
 
@@ -64,7 +68,7 @@ Chapter 2 ถึง 8 เป็นฉบับกระชับ : แต่ล�
 
 | คำสั่ง | ทำอะไร |
 |---|---|
-| `npm run dev` | เปิดเกมที่ http://localhost:5173 |
+| `npm run dev` | เปิดเกมที่ http://localhost:5183 |
 | `npm run build` | ตรวจ Type แล้ว Build ลงโฟลเดอร์ `dist` |
 | `npm run preview` | เปิดผล Build ดูในเครื่อง |
 | `npm run lint` | ตรวจโค้ดด้วย Oxlint |
@@ -72,6 +76,7 @@ Chapter 2 ถึง 8 เป็นฉบับกระชับ : แต่ล�
 | `npm run test:e2e` | รันทดสอบบน Browser (เปิด Dev Server ให้เอง) |
 | `npm run test:prod` | Build แล้วทดสอบผล Build จริง โดยเสิร์ฟจากโฟลเดอร์ย่อย `/games/town/` |
 | `npm run serve:dist` | เสิร์ฟโฟลเดอร์ `dist` ที่ http://localhost:4173 |
+| `npm run look` | ถ่ายหน้าจอหลัก 26 ภาพ ที่ 4 ขนาดจอ ลงโฟลเดอร์ `look/` ให้เปิดดูด้วยตาก่อนบอกว่างานเสร็จ |
 | `node tools/generate-placeholder-assets.mjs` | สร้างภาพ Placeholder ใหม่ (ไม่เขียนทับแผนที่ที่มีอยู่) |
 
 ## โครงสร้างโฟลเดอร์

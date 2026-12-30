@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["tests/e2e", "tests/prod", "src/types/global.d.ts"]
+  "include": ["tests/e2e", "tests/prod", "tests/look", "src/types/global.d.ts"]
 }

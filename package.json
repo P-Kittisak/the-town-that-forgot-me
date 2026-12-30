@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:prod": "npm run build && playwright test -c playwright.prod.config.ts",
-    "serve:dist": "node tools/serve-dist.mjs"
+    "serve:dist": "node tools/serve-dist.mjs",
+    "look": "playwright test -c playwright.look.config.ts && node tools/look-sheet.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0",
